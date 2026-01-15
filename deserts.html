@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dessert House</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #ffffff;
+            color: #5d1c1c;
+        }
+
+        /* --- Navbar --- */
+        header {
+            background-color: #fbd3d3;
+            padding: 15px 5%;
+            border-bottom: 1px solid #eecaca;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-top {
+            font-weight: bold;
+            font-size: 22px;
+            color: #5d1c1c;
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+            margin: 0;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #5d1c1c;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* --- Dropdown Logic --- */
+        .dropdown { position: relative; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #fdf0f0;
+            min-width: 180px;
+            border: 1px solid #5d1c1c;
+            z-index: 100;
+            top: 100%;
+            left: 0;
+        }
+        .dropdown-content a {
+            padding: 12px;
+            display: block;
+            border-bottom: 1px solid #eccaca;
+            color: #5d1c1c;
+            font-size: 14px;
+        }
+        .dropdown-content a:hover { background-color: #fbd3d3; }
+        .dropdown:hover .dropdown-content { display: block; }
+
+        /* --- 2x2 Product Grid --- */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* மேலே 2, கீழே 2 */
+            gap: 30px;
+        }
+
+        .card {
+            background-color: #fdf0f0;
+            border: 1px solid #eecaca;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin: 10px 0;
+            color: #5d1c1c;
+        }
+
+        .card p {
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .order-btn {
+            background-color: #de5b7b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* --- Footer Section --- */
+        .wave-container {
+            width: 100%;
+            height: 60px;
+            background-color: #fbd3d3;
+            margin-top: 60px;
+            clip-path: polygon(0% 40%, 15% 10%, 30% 40%, 45% 10%, 60% 40%, 75% 10%, 90% 40%, 100% 10%, 100% 100%, 0% 100%);
+        }
+
+        footer {
+            background-color: #fbd3d3;
+            padding: 0 5% 20px;
+        }
+
+        .quick-links-text {
+            text-align: center;
+            font-weight: bold;
+            text-decoration: underline;
+            padding-bottom: 30px;
+            font-size: 20px;
+        }
+
+        .footer-main {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .footer-col {
+            padding: 0 50px;
+            flex: 1;
+        }
+
+        .footer-col.center-col, .footer-col.right-col {
+            border-left: 2px solid #5d1c1c; /* படத்தில் உள்ள கோடு */
+        }
+
+        .footer-logo {
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .footer-col a {
+            display: block;
+            text-decoration: none;
+            color: #5d1c1c;
+            margin-bottom: 10px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 50px;
+            color: #5d1c1c;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .product-grid { grid-template-columns: 1fr; }
+            .footer-main { flex-direction: column; align-items: center; text-align: center; }
+            .footer-col { border-left: none !important; border-bottom: 1px solid #5d1c1c; padding: 20px; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo-top">The Dessert House</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">About Us</a></li>
+                    <li class="dropdown">
+                        <a href="#">Desserts</a>
+                        <div class="dropdown-content">
+                            <a href="#">All Desserts</a>
+                            <a href="pastry.html">Pastry</a>
+                            <a href="Brownies.html">Brownies</a>
+                            <a href="Tart.html">Tart</a>
+                            <a href="Tea cake.html">Tea Cake</a>
+                            <a href="#">Cup Cake</a>
+                            <a href="#">Jar Cake</a>
+                            <a href="#">Combos</a>
+                        </div>
+                    </li>
+                    <li><a href="condact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="product-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1650377812668-a0b09215ab29?q=80&w=735&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D 300x200" alt="Cake">
+                <h3>Dense Loaf Tea Cake</h3>
+                <p>Rs. 299/-</p>
+                <button class="order-btn">Order Online</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1621792143337-7cb8554b4877?q=80&w=1131&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cake">
+                <h3>Marble Tea Cake</h3>
+                <p>Rs. 299/-</p>
+                <button class="order-btn">Order Online</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1596469601333-02f4c78fce91?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cake">
+                <h3>Dense Loaf Tea Cake</h3>
+                <p>Rs. 299/-</p>
+                <button class="order-btn">Order Online</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1612095731185-02430573c514?q=80&w=685&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cake">
+                <h3>Marble Tea Cake</h3>
+                <p>Rs. 299/-</p>
+                <button class="order-btn">Order Online</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="wave-container"></div>
+    <footer>
+        <div class="quick-links-text">Quick links</div>
+        <div class="footer-main">
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <div style="font-size: 40px;">🧁</div>
+                    The Dessert House
+                </div>
+            </div>
+            <div class="footer-col center-col">
+                <a href="about.html">About Us</a>
+                <a href="#">Desserts</a>
+                <a href="#">Contact</a>
+                <a href="#">Blogs</a>
+            </div>
+            <div class="footer-col right-col">
+                <a href="#">FAQ</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms and Conditions</a>
+                <a href="#">Refund Policy</a>
+            </div>
+        </div>
+        <div class="copyright">2026@thedesserthousein</div>
+    </footer>
+
+</body>
+</html>

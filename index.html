@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - The Dessert House</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: 'Arial', sans-serif; color: #5d1c1c; background-color: #fff; line-height: 1.6; }
+
+        /* --- Header --- */
+        header { background-color: #fbd3d3; padding: 10px 5%; border-bottom: 1px solid #eecaca; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: bold; font-size: 20px; text-decoration: none; color: #5d1c1c; }
+        .nav-links { list-style: none; display: flex; gap: 20px; margin: 0; }
+        .nav-links a { text-decoration: none; color: #5d1c1c; font-weight: bold; }
+        .header-right { display: flex; gap: 10px; align-items: center; }
+        .search-bar { background: #fff; border-radius: 20px; padding: 5px 15px; border: 1px solid #ccc; }
+        .login-btn { background: #fff; border: 1px solid #5d1c1c; padding: 5px 15px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+
+        /* --- Hero Slider (தானாக மாறும் படங்கள்) --- */
+        .hero-slider { width: 100%; height: 400px; overflow: hidden; position: relative; }
+        .slides { display: flex; width: 300%; height: 100%; animation: slideAnimation 12s infinite; }
+        .slides img { width: 33.33%; height: 100%; object-fit: cover; }
+        @keyframes slideAnimation {
+            0%, 30% { transform: translateX(0); }
+            33%, 63% { transform: translateX(-33.33%); }
+            66%, 96% { transform: translateX(-66.66%); }
+            100% { transform: translateX(0); }
+        }
+
+        .section-title { text-align: center; margin: 40px 0 20px; font-size: 24px; font-weight: bold; color: #5d1c1c; }
+
+        /* --- Grid Layout (Products & Combos) --- */
+        .container { padding: 0 10%; }
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 40px; }
+        .item-card { background: #fdf0f0; border-radius: 15px; padding: 15px; text-align: center; border: 1px solid #eecaca; }
+        .item-card img { width: 100%; border-radius: 10px; height: 180px; object-fit: cover; }
+        .item-name { background: #fbd3d3; margin-top: 10px; padding: 8px; border-radius: 8px; font-size: 14px; font-weight: bold; }
+
+        /* --- Testimonials --- */
+        .testimonial-box { background-color: #fdf0f0; margin: 40px 10%; padding: 40px; text-align: center; border-radius: 15px; position: relative; border: 1px solid #eecaca; }
+        .wave-red { height: 25px; background: #d64b6e; border-radius: 0 0 15px 15px; position: absolute; bottom: 0; width: 100%; left: 0; clip-path: ellipse(50% 100% at 50% 100%); }
+
+        /* --- Quick Links (Footer Area) --- */
+        .footer-wave { width: 100%; height: 60px; background: #fbd3d3; margin-top: 40px; clip-path: polygon(0% 50%, 10% 20%, 20% 50%, 30% 20%, 40% 50%, 50% 20%, 60% 50%, 70% 20%, 80% 50%, 90% 20%, 100% 50%, 100% 100%, 0% 100%); }
+        footer { background: #fbd3d3; padding: 20px 10% 10px; }
+        .footer-container { display: flex; justify-content: space-around; border-top: 1px solid #fff; padding-top: 30px; flex-wrap: wrap; }
+        .footer-col { min-width: 200px; margin-bottom: 20px; }
+        .footer-col a { display: block; text-decoration: none; color: #5d1c1c; margin-bottom: 8px; font-size: 14px; font-weight: bold; }
+        .copyright { text-align: center; font-size: 12px; margin-top: 20px; border-top: 1px solid #fff; padding-top: 10px; }
+
+        /* --- Final Large Image Section --- */
+        .final-order-section { width: 100%; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; height: 400px; }
+        .final-order-section img { width: 100%; height: 100%; object-fit: cover; position: absolute; z-index: -1; }
+        .order-btn-large { background-color: #d64b6e; color: white; padding: 15px 40px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 18px; border: none; cursor: pointer; transition: 0.3s; }
+        .order-btn-large:hover { background-color: #b03a58; transform: scale(1.05); }
+
+        /* Mobile View */
+        @media (max-width: 768px) {
+            .product-grid { grid-template-columns: 1fr; }
+            .container { padding: 0 5%; }
+            .footer-col { border-left: none !important; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo">🧁 The Dessert House</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="deserts.html">Desserts</a></li>
+                    <li><a href="condact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-right">
+                <div class="search-bar"><input type="text" placeholder="Search" style="border:none; outline:none; width:80px;"></div>
+                <button class="login-btn">Log In / Sign Up</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-slider">
+        <div class="slides">
+            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1200" alt="Slider 1">
+            <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1200" alt="Slider 2">
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?q=80&w=1200" alt="Slider 3">
+        </div>
+    </div>
+
+    <div class="section-title">Our Products</div>
+    <div class="container">
+        <div class="product-grid">
+            <div class="item-card"><img src="https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="P1"><div class="item-name">Pastries</div></div>
+            <div class="item-card"><img src="https://plus.unsplash.com/premium_photo-1716152295675-595f7a5a1d54?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="P2"><div class="item-name">Brownies</div></div>
+            <div class="item-card"><img src="https://plus.unsplash.com/premium_photo-1699519510534-c534f842f2b9?q=80&w=681&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="P3"><div class="item-name">Jar Cakes</div></div>
+            <div class="item-card"><img src="https://plus.unsplash.com/premium_photo-1675171527691-05a4046fd9bc?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="P4"><div class="item-name">Tea Cakes</div></div>
+            <div class="item-card"><img src="https://images.unsplash.com/photo-1601227209842-1ef43c72fcba?q=80&w=708&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="P5"><div class="item-name">Tarts</div></div>
+            <div class="item-card"><img src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="P6"><div class="item-name">Cup Cakes</div></div>
+        </div>
+    </div>
+
+    <div class="section-title">Testimonials</div>
+    <div class="testimonial-box">
+        <p>"I love all The Dessert House products! The chocolate overload brownie has been my all-time favourite."</p>
+        <p><strong>- Meenakshi Verma, Pudukottai</strong></p>
+        <div class="wave-red"></div>
+    </div>
+
+    <div class="section-title">Best Seller Combos</div>
+    <div class="container">
+        <div class="product-grid">
+            <div class="item-card"><img src="https://images.unsplash.com/photo-1731698978663-f915812a83dc?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="C1"><div class="item-name">Set of Six Assorted Brownies</div></div>
+            <div class="item-card"><img src="https://images.unsplash.com/photo-1727233431670-715f84cf2be7?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="C2"><div class="item-name">Set of Six Assorted Pastries</div></div>
+            <div class="item-card"><img src="https://images.unsplash.com/photo-1585881871820-f331e23da109?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="C3"><div class="item-name">Set of Six Assorted Cakes</div></div>
+        </div>
+    </div>
+
+    <div class="footer-wave"></div>
+    <footer>
+        <h3 style="text-align:center; text-decoration:underline; margin-bottom:20px;">Quick links</h3>
+        <div class="footer-container">
+            <div class="footer-col" style="text-align:center;">
+                <div style="font-size:35px;">🧁</div>
+                <p style="font-weight:bold;">The Dessert House</p>
+            </div>
+            <div class="footer-col" style="border-left: 1px solid #5d1c1c; padding-left: 40px;">
+                <a href="#">About Us</a><a href="#">Desserts</a><a href="#">Contact</a><a href="#">Blogs</a>
+            </div>
+            <div class="footer-col" style="border-left: 1px solid #5d1c1c; padding-left: 40px;">
+                <a href="#">FAQ</a><a href="#">Privacy Policy</a><a href="#">Terms and Conditions</a><a href="#">Refund Policy</a>
+            </div>
+            <div class="footer-col" style="border-left: 1px solid #5d1c1c; padding-left: 40px;">
+                <p>📞 +91 987 654 3210</p>
+                <p>📧 contact@dessert.in</p>
+                <div style="display:flex; gap:15px; font-size:20px; margin-top:10px;"><span>f</span> <span>📸</span> <span>▶️</span></div>
+            </div>
+        </div>
+        <div class="copyright">2026@thedesserthousein</div>
+    </footer>
+
+    <div class="final-order-section">
+        <img src="https://images.unsplash.com/photo-1579306194872-64d3b7bac4c2?q=80&w=1200" alt="Order Background">
+        <button class="order-btn-large">Order Online</button>
+    </div>
+
+</body>
+</html>
